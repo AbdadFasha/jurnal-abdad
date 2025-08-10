@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Matriks Modern</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Kalkulator Matriks</h1>
+            <p class="subtitle">Hitung operasi matriks dengan mudah dan cepat</p>
+        </header>
+
+        <div class="calculator">
+            <div class="controls">
+                <div class="size-control">
+                    <label>Ordo Matriks:</label>
+                    <select id="matrixSize">
+                        <option value="2">2×2</option>
+                        <option value="3" selected>3×3</option>
+                        <option value="4">4×4</option>
+                        <option value="5">5×5</option>
+                    </select>
+                </div>
+                
+                <div class="operation-buttons">
+                    <button class="op-btn" data-operation="add">+ Tambah</button>
+                    <button class="op-btn" data-operation="subtract">- Kurang</button>
+                    <button class="op-btn" data-operation="multiply">× Kali</button>
+                    <button class="op-btn" data-operation="determinant">Det</button>
+                    <button class="op-btn" data-operation="transpose">T Transpose</button>
+                    <button class="op-btn" data-operation="inverse">Invers</button>
+                </div>
+            </div>
+
+            <div class="matrices-container">
+                <div class="matrix-section">
+                    <h3>Matriks A</h3>
+                    <div id="matrixA" class="matrix-input"></div>
+                    <button class="fill-btn" onclick="fillRandom('A')">Isi Acak</button>
+                    <button class="clear-btn" onclick="clearMatrix('A')">Bersihkan</button>
+                </div>
+
+                <div class="matrix-section">
+                    <h3>Matriks B</h3>
+                    <div id="matrixB" class="matrix-input"></div>
+                    <button class="fill-btn" onclick="fillRandom('B')">Isi Acak</button>
+                    <button class="clear-btn" onclick="clearMatrix('B')">Bersihkan</button>
+                </div>
+            </div>
+
+            <div class="result-section">
+                <h3>Hasil</h3>
+                <div id="resultMatrix" class="matrix-result"></div>
+                <div id="resultText" class="result-text"></div>
+                <button class="copy-btn" onclick="copyResult()" style="display: none;">Salin Hasil</button>
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <h4>Cara Penggunaan:</h4>
+            <ul>
+                <li>Pilih ordo matriks yang diinginkan</li>
+                <li>Isi nilai pada matriks A dan B</li>
+                <li>Klik tombol operasi yang diinginkan</li>
+                <li>Hasil akan muncul di bawah</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
